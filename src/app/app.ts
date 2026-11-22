@@ -4,15 +4,11 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from '@core/layout/footer/footer';
 import { Header } from '@core/layout/header/header';
-// TODO 2 (LAYOUT EM CORE) - parte A: importe os dois componentes de layout usando o ALIAS @core:
-//   import { Footer } from '@core/layout/footer/footer';
-//   import { Header } from '@core/layout/header/header';
-// e acrescente Header e Footer no array "imports" abaixo: [RouterOutlet, Header, Footer]
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Header, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.scss',
 })
 export class App {}
