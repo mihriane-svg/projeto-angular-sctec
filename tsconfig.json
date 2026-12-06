@@ -18,6 +18,7 @@
       "@shared": ["./src/app/shared/index.ts"],
       "@shared/*": ["./src/app/shared/*"],
       "@features/*": ["./src/app/features/*"],
+      "@env/*": ["./src/environments/*"],
     }
   },
   "angularCompilerOptions": {

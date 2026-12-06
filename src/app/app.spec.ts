@@ -2,12 +2,22 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideState, provideStore } from '@ngrx/store';
+import { cursosFeature } from '@core/state/cursos.feature';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [
+      provideRouter([]),
+      provideStore(),
+      provideState(cursosFeature),
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      ],
     }).compileComponents();
   });
 
