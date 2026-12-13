@@ -5,8 +5,14 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CepService } from '@core/services/cep-service';
-import { DURACAO_AVISO_MS } from '@shared/constantes/duracao-aviso';
-import { Aluno, Endereco, SharedModule, ehCepCompleto, somenteNumeros } from '@shared';
+import {
+  Aluno,
+  DURACAO_AVISO_MS,
+  Endereco,
+  SharedModule,
+  ehCepCompleto,
+  somenteNumeros,
+} from '@shared';
 
 @Component({
   selector: 'app-cadastro-aluno',
@@ -76,8 +82,7 @@ export class CadastroAluno {
     this.carregando.set(true);
     this.cepService.buscar(cep).subscribe({
       next: (resposta) => this.mostrarResposta(resposta),
-      error: () =>
-        this.mostrarFalhaDoCep('Não foi possível consultar o CEP. Verifique a internet.'),
+      error: () => this.mostrarFalhaDoCep('Não foi possível consultar o CEP. Verifique a internet.'),
     });
   }
 

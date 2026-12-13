@@ -1,6 +1,10 @@
 // filtrar-cursos.ts - FUNÇÃO PURA da busca (Semana 8): mesma entrada, mesma saída.
 import { Curso } from '../models/curso';
 
+/**
+ * Ignora acentos e maiúsculas porque quem busca no celular costuma digitar 
+ * "análise" e precisa encontrar "Análise".
+ */
 export function filtrarCursos(cursos: Curso[], termo: string): Curso[] {
   const busca = normalizar(termo);
   if (!busca) {
