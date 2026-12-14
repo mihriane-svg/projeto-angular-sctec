@@ -32,11 +32,11 @@ interface UsuarioApi {
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
+  private armazenamento = inject(ARMAZENAMENTO);
 
   // ESTADO (privado, só o service altera)
   private readonly _token = signal<string | null>(null);
   private readonly _usuario = signal<Usuario | null>(null);
-  private armazenamento = inject(ARMAZENAMENTO);
 
   // LEITURA (pública): signals somente leitura e valores DERIVADOS com computed()
   readonly token = this._token.asReadonly();
@@ -83,13 +83,19 @@ export class AuthService {
   }
 
   // Ao abrir o app (ou F5): recupera a sessão, se o token ainda for válido
+  // TODO S9.5 (BUG DE VERDADE): se o texto salvo estiver quebrado, JSON.parse lança um erro
+  //   e o site inteiro fica em branco. Proteja com try/catch e, no catch, limpe a sessão.
   private restaurarSessao(): void {
     const token = this.armazenamento.getItem(CHAVE_TOKEN);
     const usuario = this.armazenamento.getItem(CHAVE_USUARIO);
-    if (token && usuario && !tokenExpirado(token)) {
-      this._token.set(token);
+    if (!token || !usuario || tokenExpirado(token)) {
+      this.limparSessao();
+      return;
+    }
+    try {
       this._usuario.set(JSON.parse(usuario) as Usuario);
-    } else {
+      this._token.set(token);
+    } catch {
       this.limparSessao();
     }
   }
